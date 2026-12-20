@@ -19,7 +19,7 @@ resources:
       tasks:
         - task_key: bronze_ingest
           notebook_task:
-            notebook_path: ./notebooks/pre_game.py
+            notebook_path: ./notebooks/pre-game.py
             base_parameters:
               stage: "bronze"
           environment_key: default  # Free Edition serverless requires this
@@ -28,7 +28,7 @@ resources:
           depends_on:
             - task_key: bronze_ingest
           notebook_task:
-            notebook_path: ./notebooks/pre_game.py
+            notebook_path: ./notebooks/pre-game.py
             base_parameters:
               stage: "silver"
           environment_key: default
@@ -37,7 +37,7 @@ resources:
           depends_on:
             - task_key: silver_transform
           notebook_task:
-            notebook_path: ./notebooks/pre_game.py
+            notebook_path: ./notebooks/pre-game.py
             base_parameters:
               stage: "gold"
           environment_key: default
@@ -46,7 +46,7 @@ resources:
           depends_on:
             - task_key: gold_build
           notebook_task:
-            notebook_path: ./notebooks/pre_game.py
+            notebook_path: ./notebooks/pre-game.py
             base_parameters:
               stage: "infer"
           environment_key: default
@@ -62,7 +62,7 @@ resources:
       tasks:
         - task_key: writeback
           notebook_task:
-            notebook_path: ./notebooks/post_game.py
+            notebook_path: ./notebooks/post-game.py
           environment_key: default
 
   environments:
