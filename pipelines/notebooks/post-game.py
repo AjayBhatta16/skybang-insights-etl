@@ -1,0 +1,13 @@
+# Databricks notebook source
+# MAGIC %pip install nflverse joblib google-cloud-firestore google-auth
+
+def fetch_completed_games():
+    # gather data from nflverse
+    pass
+
+def update_firestore():
+    # update firestore with finished games
+    pass
+
+fetch_completed_games()
+update_firestore()

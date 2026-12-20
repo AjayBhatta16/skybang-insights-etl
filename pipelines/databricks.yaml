@@ -1,0 +1,76 @@
+bundle:
+  name: nfl-prediction-pipeline
+
+variables:
+  catalog:
+    default: "workspace"  # Free Edition default catalog
+  schema:
+    default: "nfl"
+
+resources:
+  jobs:
+    pre_game_job:
+      name: "NFL Pre-Game Inference"
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0 10 ? * THU"  # Example: Every Thursday 10 AM (adjust based on actual game times)
+        timezone_id: "America/New_York"
+        pause_status: UNPAUSED
+      tasks:
+        - task_key: bronze_ingest
+          notebook_task:
+            notebook_path: ./notebooks/pre_game.py
+            base_parameters:
+              stage: "bronze"
+          environment_key: default  # Free Edition serverless requires this
+
+        - task_key: silver_transform
+          depends_on:
+            - task_key: bronze_ingest
+          notebook_task:
+            notebook_path: ./notebooks/pre_game.py
+            base_parameters:
+              stage: "silver"
+          environment_key: default
+
+        - task_key: gold_build
+          depends_on:
+            - task_key: silver_transform
+          notebook_task:
+            notebook_path: ./notebooks/pre_game.py
+            base_parameters:
+              stage: "gold"
+          environment_key: default
+
+        - task_key: infer_write
+          depends_on:
+            - task_key: gold_build
+          notebook_task:
+            notebook_path: ./notebooks/pre_game.py
+            base_parameters:
+              stage: "infer"
+          environment_key: default
+
+
+    post_game_job:
+      name: "NFL Post-Game Writeback"
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0/30 * ? * SUN,MON,TUE,WED,THU,FRI,SAT"  # Every 30 minutes
+        timezone_id: "America/New_York"
+        pause_status: UNPAUSED
+      tasks:
+        - task_key: writeback
+          notebook_task:
+            notebook_path: ./notebooks/post_game.py
+          environment_key: default
+
+  environments:
+    - environment_key: default
+      spec:
+        client: "1"
+        dependencies:
+          - nflverse
+          - joblib
+          - google-cloud-firestore
+          - google-auth
