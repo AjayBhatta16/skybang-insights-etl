@@ -18,7 +18,7 @@ jobs:
       - name: Debug list synced files
         run: |
           ls -la pipelines/process-games/notebooks/
-          cat pipelines/process-games/databricks.yml | grep -A2 notebook_path
+          cat pipelines/process-games/databricks.yaml | grep -A2 notebook_path
         working-directory: ${{ github.workspace }}
 
       - name: Validate bundle
