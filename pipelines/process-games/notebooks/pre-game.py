@@ -1,5 +1,5 @@
 # Databricks notebook source
-# MAGIC %pip install nflverse joblib google-cloud-firestore google-auth
+# MAGIC %pip install nflreadpy joblib google-cloud-firestore google-auth
 
 try:
     stage = dbutils.widgets.get("stage")
