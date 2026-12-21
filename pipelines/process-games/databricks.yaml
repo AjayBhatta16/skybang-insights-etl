@@ -17,7 +17,7 @@ resources:
         spec:
           environment_version: "2"
           dependencies:
-            - nflverse
+            - nflreadpy
             - joblib
             - google-cloud-firestore
             - google-auth
@@ -72,7 +72,7 @@ resources:
         spec:
           environment_version: "2"
           dependencies:
-            - nflverse
+            - nflreadpy
             - joblib
             - google-cloud-firestore
             - google-auth
