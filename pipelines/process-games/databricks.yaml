@@ -15,7 +15,7 @@ resources:
       environments:
       - environment_key: default
         spec:
-          client: "1"
+          environment_version: "2"
           dependencies:
             - nflverse
             - joblib
@@ -70,7 +70,7 @@ resources:
       environments:
       - environment_key: default
         spec:
-          client: "1"
+          environment_version: "2"
           dependencies:
             - nflverse
             - joblib
@@ -82,7 +82,7 @@ resources:
         quartz_cron_expression: "0 0/30 * ? * SUN,MON,TUE,WED,THU,FRI,SAT"  # Every 30 minutes
         timezone_id: "America/New_York"
         pause_status: UNPAUSED
-        
+
       tasks:
         - task_key: writeback
           notebook_task:
