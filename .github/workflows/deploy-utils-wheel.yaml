@@ -1,0 +1,46 @@
+name: Upload Utils Wheel to Databricks Volume
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "utils/**"
+      - ".github/workflows/deploy-utils-wheel.yaml"
+  workflow_dispatch:
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install setuptools wheel
+
+      - name: Build wheel
+        run: python setup.py bdist_wheel
+
+      - name: List built artifacts
+        run: ls -la dist/
+
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Upload wheel to Unity Catalog volume
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: |
+          WHEEL_FILE=$(ls dist/*.whl | head -n 1)
+          WHEEL_NAME=$(basename "$WHEEL_FILE")
+          VOLUME_PATH="dbfs:/Volumes/<catalog>/<schema>/libraries"
+          databricks fs mkdirs "$VOLUME_PATH"
+          databricks fs cp "$WHEEL_FILE" "$VOLUME_PATH/$WHEEL_NAME" --overwrite

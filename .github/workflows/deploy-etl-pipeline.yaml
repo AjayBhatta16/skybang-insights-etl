@@ -3,6 +3,9 @@ name: Deploy Databricks Bundle
 on:
   push:
     branches: [main]
+    paths:
+      - "pipelines/process-games/**"
+      - ".github/workflows/deploy-etl-pipeline.yaml"
   workflow_dispatch:
 
 jobs:
