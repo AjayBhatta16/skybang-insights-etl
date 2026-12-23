@@ -6,6 +6,7 @@ on:
     paths:
       - "utils/**"
       - ".github/workflows/deploy-utils-wheel.yaml"
+      - "setup.py"
   workflow_dispatch:
 
 jobs:
