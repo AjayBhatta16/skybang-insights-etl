@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %pip install nflreadpy joblib google-cloud-firestore google-auth
-# MAGIC %pip install /Volumes/workspace/default/libraries/utils-1.0.0-py3-none-any.whl
+# MAGIC %pip install /Volumes/workspace/default/libraries/utils-1.0.1-py3-none-any.whl
 
 try:
     stage = dbutils.widgets.get("stage")
