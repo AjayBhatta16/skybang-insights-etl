@@ -41,6 +41,6 @@ jobs:
         run: |
           WHEEL_FILE=$(ls dist/*.whl | head -n 1)
           WHEEL_NAME=$(basename "$WHEEL_FILE")
-          VOLUME_PATH="dbfs:/Volumes/<catalog>/<schema>/libraries"
+          VOLUME_PATH="dbfs:/Volumes/workspace/default/libraries"
           databricks fs mkdirs "$VOLUME_PATH"
           databricks fs cp "$WHEEL_FILE" "$VOLUME_PATH/$WHEEL_NAME" --overwrite
