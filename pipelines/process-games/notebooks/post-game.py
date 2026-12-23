@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %pip install nflreadpy joblib google-cloud-firestore google-auth
-# MAGIC %pip install /Volumes/workspace/default/libraries/utils.whl
+# MAGIC %pip install /Volumes/workspace/default/libraries/utils-1.0.0-py3-none-any.whl
 
 def fetch_completed_games():
     # gather data from nflverse
