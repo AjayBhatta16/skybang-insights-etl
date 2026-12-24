@@ -1,0 +1,51 @@
+import json
+from google.oauth2 import service_account
+from google.cloud import firestore
+
+# Retrieve credentials & Project ID from Databricks secrets
+sa_json = dbutils.secrets.get(scope="gcp", key="firestore-sa-json")
+sa_info = json.loads(sa_json)
+
+project_id = dbutils.secrets.get(scope="gcp", key="project-name")
+
+credentials = service_account.Credentials.from_service_account_info(sa_info)
+db = firestore.Client(project=project_id, credentials=credentials)
+
+# functions
+def get_collection_list():
+    collections = db.collections()
+    collection_list = [collection.id for collection in collections]
+    return collection_list
+
+def get_collection_docs(collection):
+    docs = db.collection(collection).stream()
+    doc_list = [doc.to_dict() for doc in docs]
+    return doc_list
+
+def batch_create(df, collection):
+    batch = db.batch()
+
+    for row in df.collect():
+        doc_ref = db.collection(collection).document()
+        batch.set(doc_ref, row.asDict())
+
+    batch.commit()
+
+def batch_update(df, collection, doc_id_col):
+    batch = db.batch()
+
+    for row in df.collect():
+        doc_id = row[doc_id_col]
+        doc_ref = db.collection(collection).document(doc_id)
+        batch.update(doc_ref, row.asDict())
+
+    batch.commit()
+
+def update_one(collection, doc_id, data):
+    doc_ref = db.collection(collection).document(doc_id)
+    doc_ref.update(data)
+
+def refresh_collection(collection):
+    docs = db.collection(collection).stream()
+    for doc in docs:
+        doc.reference.delete()
