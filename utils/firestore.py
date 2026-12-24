@@ -1,6 +1,11 @@
 import json
 from google.oauth2 import service_account
 from google.cloud import firestore
+from pyspark.dbutils import DBUtils
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.getOrCreate()
+dbutils = DBUtils(spark)
 
 # Retrieve credentials & Project ID from Databricks secrets
 sa_json = dbutils.secrets.get(scope="gcp", key="firestore-sa-json")
