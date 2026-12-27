@@ -163,14 +163,14 @@ def get_injury_diff_starters_out(game: dict, injuries: pd.DataFrame) -> int:
 
     home_starters_out = len(
         home_team_injuries[
-            (home_team_injuries['report_status'] == 'Out') &
+            (home_team_injuries['status'] == 'Out') &
             (home_team_injuries['depth_position'] == 1)
         ]
     )
 
     away_starters_out = len(
         away_team_injuries[
-            (away_team_injuries['report_status'] == 'Out') &
+            (away_team_injuries['status'] == 'Out') &
             (away_team_injuries['depth_position'] == 1)
         ]
     )
