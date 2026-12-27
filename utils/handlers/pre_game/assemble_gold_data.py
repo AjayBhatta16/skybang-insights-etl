@@ -140,8 +140,8 @@ def get_dom_rank_diff(game: dict, dominance_scores: pd.DataFrame) -> int:
         (dominance_scores['season'] == game['season'])
         & (dominance_scores['week'] == game['week'])]
 
-    home_score = scores[scores['team'] == game['home_team']]
-    away_score = scores[scores['team'] == game['away_team']]
+    home_score = scores[scores['team'] == game['home_team']]['score']
+    away_score = scores[scores['team'] == game['away_team']]['score']
 
     return home_score - away_score
 
