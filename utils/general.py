@@ -29,3 +29,22 @@ def get_week_id(season, week):
 
     if playoff_week == 5:
         return f"{season}_SB"
+
+
+ALL_TEAMS = [
+    'ARI', 'ATL', 'BAL', 'BUF', 'CAR', 'CHI', 'CIN', 'CLE', 'DAL',
+    'DEN', 'DET', 'GB', 'HOU', 'IND', 'JAX', 'KC', 'LAC', 'LAR', 'LV',
+    'MIA', 'MIN', 'NE', 'NO', 'NYG', 'NYJ', 'PHI', 'PIT', 'SEA', 'SF', 'TB', 'TEN', 'WAS'
+]
+
+def get_team_code(region_code):
+    if region_code == 'LA' or region_code == 'STL':
+        return 'LAR'
+    if region_code == 'SD':
+        return 'LAC'
+    if region_code == 'OAK':
+        return 'LV'
+    return region_code
+
+def get_team_idx(team):
+    return ALL_TEAMS.index(team)
