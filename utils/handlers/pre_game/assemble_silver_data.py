@@ -48,7 +48,6 @@ def assemble_silver_injuries(injuries_df, depth_charts_df):
         }
 
         player_depth_chart = depth_charts_df[
-            (depth_charts_df['season'] == row['season']) &
             (depth_charts_df['team'] == row['team']) &
             (depth_charts_df['player_name'] == row['full_name'])
         ]
