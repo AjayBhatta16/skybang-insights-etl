@@ -24,11 +24,6 @@ def run(override_season=None, override_week=None):
 
     bronze_injuries_df = bronze_injuries_df[bronze_injuries_df['week'] == week]
 
-    # convert to pandas
-    bronze_games_df = bronze_games_df.to_pandas()
-    bronze_injuries_df = bronze_injuries_df.to_pandas()
-    bronze_depth_charts_df = bronze_depth_charts_df.to_pandas()
-
     # Assemble silver tables
     silver_injuries_df = assemble_silver_injuries(bronze_injuries_df, bronze_depth_charts_df)
     silver_dominance_scores_df = assemble_dominance_scores(bronze_games_df)
