@@ -52,3 +52,7 @@ def get_team_code(region_code):
 
 def get_team_idx(team):
     return ALL_TEAMS.index(team)
+
+
+def get_outcome_score(home_score, away_score):
+    return 1 if home_score > away_score else 0 if home_score < away_score else 0.5
