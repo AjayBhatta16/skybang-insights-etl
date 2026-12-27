@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 import utils.sql_warehouse as db
 
-def ingest_bronze_data(override_season=None, override_week=None):
+def run(override_season=None, override_week=None):
     """
     Ingests bronze data into the database.
     """
@@ -32,12 +32,12 @@ def ingest_bronze_data(override_season=None, override_week=None):
     # TODO: short circuit during off season to avoid unnecessary data ingestion
 
     # convert to pandas DataFrames
-    games_df = games.toPandas()
-    teams_df = teams.toPandas()
-    injuries_df = injuries.toPandas()
-    rosters_df = rosters.toPandas()
-    snap_counts_df = snap_counts.toPandas()
-    depth_charts_df = depth_charts.toPandas()
+    games_df = games.to_pandas()
+    teams_df = teams.to_pandas()
+    injuries_df = injuries.to_pandas()
+    rosters_df = rosters.to_pandas()
+    snap_counts_df = snap_counts.to_pandas()
+    depth_charts_df = depth_charts.to_pandas()
 
     # save to SQL warehouse
     # Note: teams df is replaced because it contains cumulative stats

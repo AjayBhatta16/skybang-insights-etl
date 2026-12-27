@@ -1,5 +1,5 @@
 
-def assemble_gold_data():
+def run():
     """
     Assembles gold data from silver data.
     """

@@ -1,5 +1,5 @@
 
-def fetch_completed_games():
+def run():
     """
     Fetches completed games data from the NFL API and stores it in the database.
     """

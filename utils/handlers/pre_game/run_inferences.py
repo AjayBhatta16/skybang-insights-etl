@@ -1,5 +1,5 @@
 
-def run_inferences():
+def run():
     """
     Runs model inferences on gold data.
     """

@@ -1,5 +1,5 @@
 
-def assemble_silver_data():
+def run():
     """
     Assembles silver data from bronze data.
     """

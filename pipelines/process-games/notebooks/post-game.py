@@ -1,16 +1,17 @@
 # Databricks notebook source
 # MAGIC %pip install nflreadpy joblib google-cloud-firestore google-auth
-# MAGIC %pip install /Volumes/workspace/default/libraries/utils-1.0.6-py3-none-any.whl
+# MAGIC %pip install /Volumes/workspace/default/libraries/utils-1.0.8-py3-none-any.whl
 
-import utils.handlers.post_game as handlers
+import utils.handlers.post_game.fetch_completed_games as fetch_completed_games_handler
+import utils.handlers.post_game.update_firestore as update_firestore_handler
 
 def fetch_completed_games():
     # gather data from nflverse
-    handlers.fetch_completed_games()
+    fetch_completed_games_handler.run()
 
 def update_firestore():
     # update firestore with finished games
-    handlers.update_firestore()
+    update_firestore_handler.run()
 
 fetch_completed_games()
 update_firestore()

@@ -1,5 +1,5 @@
 
-def update_firestore():
+def run():
     """
     Update Firestore with finished games.
     """
