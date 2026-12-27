@@ -31,6 +31,10 @@ def get_week_id(season, week):
         return f"{season}_SB"
 
 
+def get_matchup_id(week_id, away_team_code, home_team_code):
+    return f"{week_id}_{away_team_code}_{home_team_code}"
+
+
 ALL_TEAMS = [
     'ARI', 'ATL', 'BAL', 'BUF', 'CAR', 'CHI', 'CIN', 'CLE', 'DAL',
     'DEN', 'DET', 'GB', 'HOU', 'IND', 'JAX', 'KC', 'LAC', 'LAR', 'LV',

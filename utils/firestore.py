@@ -1,4 +1,6 @@
 import json
+import pandas as pd
+
 from google.oauth2 import service_account
 from google.cloud import firestore
 from pyspark.dbutils import DBUtils
@@ -23,9 +25,13 @@ def get_collection_list():
     return collection_list
 
 def get_collection_docs(collection):
-    docs = db.collection(collection).stream()
-    doc_list = [doc.to_dict() for doc in docs]
-    return doc_list
+    records = []
+    for doc in db.collection(collection).stream():
+        record = doc.to_dict() or {}
+        record["id"] = doc.id
+        records.append(record)
+
+    return pd.DataFrame(records)
 
 def batch_create(df, collection):
     batch = db.batch()

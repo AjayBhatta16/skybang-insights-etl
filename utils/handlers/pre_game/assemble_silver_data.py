@@ -18,9 +18,9 @@ def run(override_season=None, override_week=None):
     week = override_week if override_week is not None else nfl.get_current_week()
     
     # Read relevant bronze tables
-    bronze_games_df = db.read_warehouse_table("etl_bronze_games_v1")
-    bronze_injuries_df = db.read_warehouse_table("etl_bronze_injuries_v1")
-    bronze_depth_charts_df = db.read_warehouse_table("etl_bronze_depth_charts_v1")
+    bronze_games_df = db.read_df_from_warehouse("etl_bronze_games_v1")
+    bronze_injuries_df = db.read_df_from_warehouse("etl_bronze_injuries_v1")
+    bronze_depth_charts_df = db.read_df_from_warehouse("etl_bronze_depth_charts_v1")
 
     bronze_injuries_df = bronze_injuries_df[bronze_injuries_df['week'] == week]
 
@@ -59,7 +59,7 @@ def assemble_silver_injuries(injuries_df, depth_charts_df):
         ]
     
         if not player_depth_chart.empty:
-            injury['depth_position'] = player_depth_chart['pos_rank'].min()
+            injury['depth_position'] = int(player_depth_chart['pos_rank'].iloc[0])
 
         silver_injuries = pd.concat([silver_injuries, pd.DataFrame([injury])], ignore_index=True)
 
