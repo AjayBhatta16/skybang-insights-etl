@@ -22,8 +22,8 @@ def run(override_season=None, override_week=None):
     silver_dominance_scores_df = db.read_df_from_warehouse("etl_silver_dominance_scores_v1")
     silver_injuries_df = db.read_df_from_warehouse("etl_silver_injuries_v1")
 
-    previous_games = bronze_games_df.copy()[bronze_games_df['week'] < week 
-                                     & bronze_games_df['season'] == season]
+    previous_games = bronze_games_df.copy()[(bronze_games_df['week'] < week) 
+                                     & (bronze_games_df['season'] == season)]
     current_games = bronze_games_df.copy()[bronze_games_df['week'] == week]
 
     # read relevant firestore data
