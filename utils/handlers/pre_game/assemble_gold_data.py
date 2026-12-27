@@ -137,8 +137,8 @@ def get_scoring_diffs(game: dict, previous_games: pd.DataFrame) -> tuple:
 
 def get_dom_rank_diff(game: dict, dominance_scores: pd.DataFrame) -> int:
     scores = dominance_scores[
-        dominance_scores['season'] == game['season']
-        & dominance_scores['week'] == game['week']]
+        (dominance_scores['season'] == game['season'])
+        & (dominance_scores['week'] == game['week'])]
 
     home_score = scores[scores['team'] == game['home_team']]
     away_score = scores[scores['team'] == game['away_team']]
