@@ -12,6 +12,9 @@ def assemble_point_weighted_dominance_matrix(games: pd.DataFrame) -> np.ndarray:
 
     # populate matrix with all available games
     for i, row in games.iterrows():
+      if row['home_score'] is None or row['away_score'] is None:
+         continue
+      
       home_team = g.get_team_code(row['home_team'])
       away_team = g.get_team_code(row['away_team'])
       home_idx = g.get_team_idx(home_team)
@@ -46,7 +49,7 @@ def calculate_power_rankings(dom_matrix: np.ndarray, games: pd.DataFrame) -> pd.
         len(
             games[
                 (games['season'] == season) & 
-                (games['week'] <= week) & 
+                (games['week'] < week) & 
                 ((games['home_team'].apply(g.get_team_code) == team) | (games['away_team'].apply(g.get_team_code) == team))
             ]
         ) for team in g.ALL_TEAMS]
