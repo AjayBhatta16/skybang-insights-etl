@@ -45,7 +45,7 @@ def assemble_gold_data(current_games, dominance_scores, injuries, firestore_team
         ]
     )
 
-    for i, bronze_game in current_games.iterrow():
+    for i, bronze_game in current_games.iterrows():
         gold_game = {}
 
         gold_game['awayTeamCode'] = bronze_game['away_team']
