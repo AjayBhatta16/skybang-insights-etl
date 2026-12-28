@@ -73,7 +73,7 @@ def get_team_guid(team_code: str, teams: pd.DataFrame) -> str:
     try:
         return teams[teams['teamCode'] == team_code].iloc[0]['teamId']
     except:
-        raise f"Invalid Team Code: {team_code}"
+        raise ValueError(f"Invalid Team Code: {team_code}")
 
 
 def get_scoring_diffs(game: dict, previous_games: pd.DataFrame) -> tuple:

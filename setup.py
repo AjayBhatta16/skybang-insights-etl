@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="utils",
-    version="1.0.22",
+    version="1.0.23",
     packages=find_packages(),
     install_requires=[
         "nflreadpy",
