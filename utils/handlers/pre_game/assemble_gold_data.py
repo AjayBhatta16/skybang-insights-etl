@@ -61,8 +61,8 @@ def assemble_gold_data(current_games, dominance_scores, injuries, firestore_team
 
         pfpg_diff, papg_diff = get_scoring_diffs(bronze_game, previous_games)
 
-        gold_game['pfpg_diff'] = pfpg_diff
-        gold_game['papg_diff'] = papg_diff
+        gold_game['pfpg_diff'] = pfpg_diff if pfpg_diff is not None else 0
+        gold_game['papg_diff'] = papg_diff if papg_diff is not None else 0
 
         gold_games = pd.concat([gold_games, pd.DataFrame([gold_game])], ignore_index=True)
 
@@ -71,7 +71,7 @@ def assemble_gold_data(current_games, dominance_scores, injuries, firestore_team
 
 def get_team_guid(team_code: str, teams: pd.DataFrame) -> str:
     team_code = g.get_team_code(team_code)
-    
+
     try:
         return teams[teams['teamCode'] == team_code].iloc[0]['teamId']
     except:
