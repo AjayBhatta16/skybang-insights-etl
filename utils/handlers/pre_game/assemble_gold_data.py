@@ -70,6 +70,8 @@ def assemble_gold_data(current_games, dominance_scores, injuries, firestore_team
 
 
 def get_team_guid(team_code: str, teams: pd.DataFrame) -> str:
+    team_code = g.get_team_code(team_code)
+    
     try:
         return teams[teams['teamCode'] == team_code].iloc[0]['teamId']
     except:
