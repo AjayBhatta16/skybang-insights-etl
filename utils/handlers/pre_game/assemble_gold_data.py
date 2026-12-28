@@ -1,3 +1,4 @@
+import math
 import nflreadpy as nfl
 import pandas as pd
 import sys
@@ -61,8 +62,8 @@ def assemble_gold_data(current_games, dominance_scores, injuries, firestore_team
 
         pfpg_diff, papg_diff = get_scoring_diffs(bronze_game, previous_games)
 
-        gold_game['pfpg_diff'] = pfpg_diff if pfpg_diff is not None else 0
-        gold_game['papg_diff'] = papg_diff if papg_diff is not None else 0
+        gold_game['pfpg_diff'] = 0 if math.isnan(pfpg_diff) else pfpg_diff
+        gold_game['papg_diff'] = 0 if math.isnan(papg_diff) else papg_diff
 
         gold_games = pd.concat([gold_games, pd.DataFrame([gold_game])], ignore_index=True)
 
