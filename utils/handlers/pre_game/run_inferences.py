@@ -41,7 +41,7 @@ def run(override_season=None, override_week=None):
 
     gold_games = gold_games.assign(
         projectedWinner=["home" if p > 0.5 else "away" for p in probs],
-        projectionCorrect=probs,
+        projectionConfidence=[p if p > 0.5 else 1 - p for p in probs],
     )
 
     # save predictions to SQL Warehouse

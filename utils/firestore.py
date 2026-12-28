@@ -36,7 +36,7 @@ def get_collection_docs(collection):
 def batch_create(df, collection):
     batch = db.batch()
 
-    for row in df.iterrows():
+    for i, row in df.iterrows():
         doc_ref = db.collection(collection).document()
         batch.set(doc_ref, row.to_dict())
 
@@ -45,7 +45,7 @@ def batch_create(df, collection):
 def batch_update(df, collection, doc_id_col):
     batch = db.batch()
 
-    for row in df.iterrows():
+    for i, row in df.iterrows():
         doc_id = row[doc_id_col]
         doc_ref = db.collection(collection).document(doc_id)
         batch.update(doc_ref, row.to_dict())
