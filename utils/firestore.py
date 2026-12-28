@@ -36,19 +36,19 @@ def get_collection_docs(collection):
 def batch_create(df, collection):
     batch = db.batch()
 
-    for row in df.collect():
+    for row in df.iterrows():
         doc_ref = db.collection(collection).document()
-        batch.set(doc_ref, row.asDict())
+        batch.set(doc_ref, row.to_dict())
 
     batch.commit()
 
 def batch_update(df, collection, doc_id_col):
     batch = db.batch()
 
-    for row in df.collect():
+    for row in df.iterrows():
         doc_id = row[doc_id_col]
         doc_ref = db.collection(collection).document(doc_id)
-        batch.update(doc_ref, row.asDict())
+        batch.update(doc_ref, row.to_dict())
 
     batch.commit()
 
@@ -56,7 +56,10 @@ def update_one(collection, doc_id, data):
     doc_ref = db.collection(collection).document(doc_id)
     doc_ref.update(data)
 
-def refresh_collection(collection):
+def refresh_collection(collection, dummy_key, dummy_value):
     docs = db.collection(collection).stream()
     for doc in docs:
+        if doc.to_dict()[dummy_key] == dummy_value:
+            continue
+
         doc.reference.delete()
