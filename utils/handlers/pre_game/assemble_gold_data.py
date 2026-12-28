@@ -70,7 +70,7 @@ def assemble_gold_data(current_games, dominance_scores, injuries, firestore_team
 
 
 def get_team_guid(team_code: str, teams: pd.DataFrame) -> str:
-    return teams[teams['teamCode'] == team_code]['teamId']
+    return teams[teams['teamCode'] == team_code].iloc[0]['teamId']
 
 
 def get_scoring_diffs(game: dict, previous_games: pd.DataFrame) -> tuple:
