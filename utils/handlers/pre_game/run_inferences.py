@@ -39,7 +39,7 @@ def run(override_season=None, override_week=None):
 
     # retrieve games without predictions
     gold_games = db.read_df_from_warehouse("etl_gold_games_v1")
-    gold_games = gold_games[gold_games["projectedWinner"] is None]
+    gold_games = gold_games[gold_games["projectedWinner"].isna()]
 
     # load joblib file from unity catalog volume
     model = joblib.load("/Volumes/workspace/default/models/skybang_v1.pkl")
