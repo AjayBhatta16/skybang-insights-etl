@@ -37,13 +37,12 @@ def run(override_season=None, override_week=None):
     model = joblib.load("/Volumes/workspace/default/models/skybang_v1.pkl")
 
     # run predictions for new data
-    for i, game in gold_games.iterrows():
-        model_input = pd.DataFrame([game[model.feature_names_in_]])
+    probs = model.predict_proba(gold_games[model.feature_names_in_])[:, 0]
 
-        prb = model.predict_proba(model_input)[0][0]
-
-        game["projectedWinner"] = "home" if prb > 0.5 else "away"
-        game["projectionCorrect"] = prb 
+    gold_games = gold_games.assign(
+        projectedWinner=["home" if p > 0.5 else "away" for p in probs],
+        projectionCorrect=probs,
+    )
 
     # save predictions to SQL Warehouse
     db.replace_items_in_warehouse_table(gold_games, "etl_gold_games_v1", "matchupId")
