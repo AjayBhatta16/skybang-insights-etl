@@ -10,14 +10,6 @@ import utils.firestore as firestore
 import utils.general as g
 import utils.sql_warehouse as db
 
-MODEL_INPUT_FIELDS = [
-    'papg_diff',
-    'pfpg_diff',
-    'rest_days_diff',
-    'dom_rank_diff_point',
-    'injury_diff_starters_out'
-]
-
 FIRESTORE_FIELDS = [
     "matchupId",
     "weekId",
@@ -46,7 +38,7 @@ def run(override_season=None, override_week=None):
 
     # run predictions for new data
     for i, game in gold_games.iterrows():
-        model_input = pd.DataFrame([game[MODEL_INPUT_FIELDS]])
+        model_input = pd.DataFrame([game[model.feature_names_in_]])
 
         prb = model.predict_proba(model_input)[0][0]
 
