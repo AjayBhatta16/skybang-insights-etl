@@ -5,7 +5,7 @@ spark = SparkSession.builder.getOrCreate()
 
 def replace_warehouse_table(df: pd.DataFrame, table_name: str):
     df.to_csv(f'/tmp/{table_name}.csv', index=False)
-    spark.createDataFrame(df).write.mode("overwrite").saveAsTable(table_name)
+    spark.createDataFrame(df).write.mode("overwrite").option("overwriteSchema", "true").saveAsTable(table_name)
 
 def read_df_from_warehouse(table_name):
   return spark.read.table(table_name).toPandas()
