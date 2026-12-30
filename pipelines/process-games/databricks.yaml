@@ -24,7 +24,7 @@ resources:
 
       max_concurrent_runs: 1
       schedule:
-        quartz_cron_expression: "0 0 10 ? * THU"  # Example: Every Thursday 10 AM (adjust based on actual game times)
+        quartz_cron_expression: "0 0 10 ? * WED"  # Example: Every Thursday 10 AM (adjust based on actual game times)
         timezone_id: "America/New_York"
         pause_status: UNPAUSED
 
