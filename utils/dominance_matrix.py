@@ -8,6 +8,9 @@ def assemble_point_weighted_dominance_matrix(games: pd.DataFrame) -> np.ndarray:
     """
     Assembles a point-weighted dominance matrix from the given games DataFrame.
     """
+    week = games['week'].max()
+    previous_games = games.copy()[games['week' < week]]
+
     dom_matrix = np.zeros((len(g.ALL_TEAMS), len(g.ALL_TEAMS)))
 
     # populate matrix with all available games

@@ -149,8 +149,8 @@ def get_dom_rank_diff(game: dict, dominance_scores: pd.DataFrame) -> int:
         (dominance_scores['season'] == game['season'])
         & (dominance_scores['week'] == game['week'])]
 
-    home_score = scores[scores['team'] == game['home_team']].iloc[0]['score']
-    away_score = scores[scores['team'] == game['away_team']].iloc[0]['score']
+    home_score = scores[scores['team'] == g.get_team_code(game['home_team'])].iloc[0]['score']
+    away_score = scores[scores['team'] == g.get_team_code(game['away_team'])].iloc[0]['score']
 
     return home_score - away_score
 
@@ -158,14 +158,14 @@ def get_dom_rank_diff(game: dict, dominance_scores: pd.DataFrame) -> int:
 def get_injury_diff_starters_out(game: dict, injuries: pd.DataFrame) -> int:
     home_team_injuries = injuries[
         (injuries['season'] == game['season']) & 
-        (injuries['team'] == game['home_team']) &
+        (injuries['team'] == g.get_team_code(game['home_team'])) &
         (injuries['week'] == game['week']) &
         (injuries['status'] != None)
     ]
 
     away_team_injuries = injuries[
         (injuries['season'] == game['season']) & 
-        (injuries['team'] == game['away_team']) &
+        (injuries['team'] == g.get_team_code(game['away_team'])) &
         (injuries['week'] == game['week']) &
         (injuries['status'] != None)
     ]
