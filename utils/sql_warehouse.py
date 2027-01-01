@@ -4,7 +4,6 @@ from pyspark.sql import SparkSession
 spark = SparkSession.builder.getOrCreate()
 
 def replace_warehouse_table(df: pd.DataFrame, table_name: str):
-    df.to_csv(f'/tmp/{table_name}.csv', index=False)
     spark.createDataFrame(df).write.mode("overwrite").option("overwriteSchema", "true").saveAsTable(table_name)
 
 def read_df_from_warehouse(table_name):
@@ -35,5 +34,4 @@ def replace_items_in_warehouse_table(df: pd.DataFrame, table_name: str, key_fiel
     spark.catalog.dropTempView(temp_view)
 
 def append_to_warehouse_table(df: pd.DataFrame, table_name: str):
-    df.to_csv(f'/tmp/{table_name}.csv', index=False)
     spark.createDataFrame(df).write.mode("append").option("mergeSchema", "true").saveAsTable(table_name)
