@@ -42,13 +42,19 @@ def batch_create(df, collection):
 
     batch.commit()
 
-def batch_update(df, collection, doc_id_col):
-    batch = db.batch()
+def batch_update(df: pd.DataFrame, collection: str, key_field: str):
+    col_ref = db.collection(collection)
+    data_cols = [c for c in df.columns if c != key_field]
 
-    for i, row in df.iterrows():
-        doc_id = row[doc_id_col]
-        doc_ref = db.collection(collection).document(doc_id)
-        batch.update(doc_ref, row.to_dict())
+    batch = db.batch()
+    for _, row in df.iterrows():
+        doc_id = str(row[key_field])
+        payload = {
+            col: row[col].item() if hasattr(row[col], "item") else row[col]
+            for col in data_cols
+            if not pd.isna(row[col])
+        }
+        batch.set(col_ref.document(doc_id), payload, merge=True)
 
     batch.commit()
 
