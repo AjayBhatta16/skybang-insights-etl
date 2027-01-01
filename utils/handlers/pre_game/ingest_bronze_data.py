@@ -27,7 +27,7 @@ def run(override_season=None, override_week=None):
     teams = teams.filter(teams['week'] == week)
     injuries = injuries.filter(injuries['week'] == week)
     rosters = rosters.filter(rosters['week'] == week)
-    snap_counts = snap_counts.filter(snap_counts['week'] == week)
+    snap_counts = snap_counts.filter(snap_counts['week'] < week)
 
     # TODO: short circuit during off season to avoid unnecessary data ingestion
 
