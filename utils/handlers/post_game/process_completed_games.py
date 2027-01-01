@@ -30,9 +30,9 @@ def run(override_season=None):
         week = int(game['weekId'].split('_')[1])
 
         bronze_game = bronze_games[
-            bronze_games['home_team'] == game['homeTeamCode']
-            & bronze_games['away_team'] == game['awayTeamCode']
-            & bronze_games['week'] == week
+            (bronze_games['home_team'] == game['homeTeamCode'])
+            & (bronze_games['away_team'] == game['awayTeamCode'])
+            & (bronze_games['week'] == week)
         ].iloc[0]
 
         if bronze_game['home_score'] is not None:
