@@ -26,11 +26,13 @@ def run(override_season=None):
     # populate projectionCorrect column for games where a final score is now available
     updated_games = pd.DataFrame(columns=gold_games.columns)
 
-    for i, game in incomplete_gold_games.iterrows():
+    for _, game in incomplete_gold_games.iterrows():
+        week = int(game['weekId'].split('_')[1])
+
         bronze_game = bronze_games[
-            bronze_games['home_team'] == game['home_team']
-            & bronze_games['away_team'] == game['away_team']
-            & bronze_games['week'] == game['week']
+            bronze_games['home_team'] == game['homeTeamCode']
+            & bronze_games['away_team'] == game['awayTeamCode']
+            & bronze_games['week'] == week
         ].iloc[0]
 
         if bronze_game['home_score'] is not None:
