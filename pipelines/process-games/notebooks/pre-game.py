@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %pip install nflreadpy joblib google-cloud-firestore google-auth
-# MAGIC %pip install /Volumes/workspace/default/libraries/utils-1.0.37-py3-none-any.whl
+# MAGIC %pip install /Volumes/workspace/default/libraries/utils-1.0.41-py3-none-any.whl
 
 import utils.handlers.pre_game.ingest_bronze_data as ingest_bronze_data_handler
 import utils.handlers.pre_game.assemble_silver_data as assemble_silver_data_handler

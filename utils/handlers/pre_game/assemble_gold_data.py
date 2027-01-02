@@ -49,8 +49,8 @@ def assemble_gold_data(current_games, dominance_scores, injuries, firestore_team
     for i, bronze_game in current_games.iterrows():
         gold_game = {}
 
-        gold_game['awayTeamCode'] = bronze_game['away_team']
-        gold_game['homeTeamCode'] = bronze_game['home_team']
+        gold_game['awayTeamCode'] = g.get_team_code(bronze_game['away_team'])
+        gold_game['homeTeamCode'] = g.get_team_code(bronze_game['home_team'])
         gold_game['awayTeamId'] = get_team_guid(bronze_game['away_team'], firestore_teams)
         gold_game['homeTeamId'] = get_team_guid(bronze_game['home_team'], firestore_teams)
         gold_game['weekId'] = g.get_week_id(bronze_game['season'], bronze_game['week'])

@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %pip install nflreadpy joblib google-cloud-firestore google-auth
-# MAGIC %pip install /Volumes/workspace/default/libraries/utils-1.0.8-py3-none-any.whl
+# MAGIC %pip install /Volumes/workspace/default/libraries/utils-1.0.41-py3-none-any.whl
 
 import utils.handlers.post_game.process_completed_games as process_completed_games_handler
 

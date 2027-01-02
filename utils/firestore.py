@@ -48,13 +48,17 @@ def batch_update(df: pd.DataFrame, collection: str, key_field: str):
 
     batch = db.batch()
     for _, row in df.iterrows():
-        doc_id = str(row[key_field])
+        key_value = str(row[key_field])
         payload = {
             col: row[col].item() if hasattr(row[col], "item") else row[col]
             for col in data_cols
             if not pd.isna(row[col])
         }
-        batch.set(col_ref.document(doc_id), payload, merge=True)
+        if not payload:
+            continue
+
+        for doc in col_ref.where(key_field, "==", key_value).stream():
+            batch.set(doc.reference, payload, merge=True)
 
     batch.commit()
 
@@ -65,7 +69,9 @@ def update_one(collection, doc_id, data):
 def refresh_collection(collection, dummy_key, dummy_value):
     docs = db.collection(collection).stream()
     for doc in docs:
-        if doc.to_dict()[dummy_key] == dummy_value:
+        kv = doc.to_dict()
+
+        if dummy_key in kv and kv[dummy_key] == dummy_value:
             continue
 
         doc.reference.delete()
